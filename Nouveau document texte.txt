@@ -1,0 +1,29 @@
+📦 DROPSHIPPING APP (GitHub Ready)
+
+1. 📁 ARCHITECTURE
+
+dropshipping-app/ │ ├── frontend/ │ ├── src/ │ │ ├── components/ │ │ ├── pages/ │ │ ├── context/ │ │ ├── services/ │ │ ├── App.jsx │ │ └── main.jsx │ ├── index.html │ └── package.json │ ├── functions/ (Firebase backend) │ ├── index.js │ └── package.json │ ├── firestore.rules ├── firebase.json ├── .env └── README.md 
+
+2. ⚙️ FRONTEND (React + Tailwind)
+
+package.json
+
+{ "name": "dropshipping-app", "private": true, "scripts": { "dev": "vite", "build": "vite build", "preview": "vite preview" }, "dependencies": { "react": "^18.2.0", "react-dom": "^18.2.0", "firebase": "^10.0.0", "axios": "^1.6.0", "react-router-dom": "^6.22.0" } } 
+
+Firebase config (src/services/firebase.js)
+
+import { initializeApp } from "firebase/app"; import { getAuth } from "firebase/auth"; import { getFirestore } from "firebase/firestore"; const firebaseConfig = { apiKey: import.meta.env.VITE_FIREBASE_API_KEY, authDomain: "your-app.firebaseapp.com", projectId: "your-app", }; const app = initializeApp(firebaseConfig); export const auth = getAuth(app); export const db = getFirestore(app); 
+
+App.jsx
+
+import { BrowserRouter, Routes, Route } from "react-router-dom"; import Home from "./pages/Home"; import Product from "./pages/Product"; import Cart from "./pages/Cart"; export default function App() { return ( <BrowserRouter> <Routes> <Route path="/" element={<Home />} /> <Route path="/product/:id" element={<Product />} /> <Route path="/cart" element={<Cart />} /> </Routes> </BrowserRouter> ); } 
+
+Example Product Card
+
+export default function ProductCard({ product }) { return ( <div className="p-4 shadow rounded"> <img src={product.image} /> <h2>{product.title}</h2> <p>${product.price}</p> </div> ); } 
+
+3. 🔥 FIREBASE FUNCTIONS (BACKEND)
+
+functions/index.js
+
+const functions = require("firebase-functions"); const admin = require("firebase-admin"); admin.initializeApp
